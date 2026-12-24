@@ -1,0 +1,24 @@
+{
+  "name": "光之森林・小樹林積分榜",
+  "short_name": "光之森林",
+  "description": "青埔國中七八九年級閱讀小樹林積分輪播看板",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#061311",
+  "theme_color": "#0b1f1a",
+  "icons": [
+    {
+      "src": "https://lh3.googleusercontent.com/d/1SLhrpKllth6EFNJ_NxWUie72kJGVvEPc",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://lh3.googleusercontent.com/d/1SLhrpKllth6EFNJ_NxWUie72kJGVvEPc",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
