@@ -1,0 +1,179 @@
+{
+  "updatedAt": "2026-12-24 16:30",
+  "grades": {
+    "七年級": [
+      {
+        "className": "701",
+        "score": 0
+      },
+      {
+        "className": "702",
+        "score": 0
+      },
+      {
+        "className": "703",
+        "score": 0
+      },
+      {
+        "className": "704",
+        "score": 0
+      },
+      {
+        "className": "705",
+        "score": 0
+      },
+      {
+        "className": "706",
+        "score": 0
+      },
+      {
+        "className": "707",
+        "score": 0
+      },
+      {
+        "className": "708",
+        "score": 0
+      },
+      {
+        "className": "709",
+        "score": 0
+      },
+      {
+        "className": "710",
+        "score": 0
+      },
+      {
+        "className": "711",
+        "score": 0
+      },
+      {
+        "className": "712",
+        "score": 0
+      },
+      {
+        "className": "713",
+        "score": 0
+      },
+      {
+        "className": "714",
+        "score": 0
+      }
+    ],
+    "八年級": [
+      {
+        "className": "801",
+        "score": 0
+      },
+      {
+        "className": "802",
+        "score": 0
+      },
+      {
+        "className": "803",
+        "score": 0
+      },
+      {
+        "className": "804",
+        "score": 0
+      },
+      {
+        "className": "805",
+        "score": 0
+      },
+      {
+        "className": "806",
+        "score": 0
+      },
+      {
+        "className": "807",
+        "score": 0
+      },
+      {
+        "className": "808",
+        "score": 0
+      },
+      {
+        "className": "809",
+        "score": 0
+      },
+      {
+        "className": "810",
+        "score": 0
+      },
+      {
+        "className": "811",
+        "score": 0
+      },
+      {
+        "className": "812",
+        "score": 0
+      },
+      {
+        "className": "813",
+        "score": 0
+      },
+      {
+        "className": "814",
+        "score": 0
+      }
+    ],
+    "九年級": [
+      {
+        "className": "901",
+        "score": 0
+      },
+      {
+        "className": "902",
+        "score": 0
+      },
+      {
+        "className": "903",
+        "score": 0
+      },
+      {
+        "className": "904",
+        "score": 0
+      },
+      {
+        "className": "905",
+        "score": 0
+      },
+      {
+        "className": "906",
+        "score": 0
+      },
+      {
+        "className": "907",
+        "score": 0
+      },
+      {
+        "className": "908",
+        "score": 0
+      },
+      {
+        "className": "909",
+        "score": 0
+      },
+      {
+        "className": "910",
+        "score": 0
+      },
+      {
+        "className": "911",
+        "score": 0
+      },
+      {
+        "className": "912",
+        "score": 0
+      },
+      {
+        "className": "913",
+        "score": 0
+      },
+      {
+        "className": "914",
+        "score": 0
+      }
+    ]
+  }
+}
