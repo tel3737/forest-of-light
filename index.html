@@ -15,9 +15,9 @@
 
   <style>
     :root {
-      --bg-void: #061311;
-      --card-bg: rgba(14, 38, 33, 0.72);
-      --card-border: rgba(167, 243, 208, 0.28);
+      --bg-void: #04100d;
+      --card-bg: rgba(10, 32, 26, 0.72);
+      --card-border: rgba(167, 243, 208, 0.3);
       --gold: #fcd34d;
       --mint: #6ee7b7;
       --text-light: #ecfdf5;
@@ -48,15 +48,60 @@
       height: 56.25vw;
       max-height: 100vh;
       background:
-        radial-gradient(circle at 20% 25%, rgba(52, 211, 153, 0.22) 0%, transparent 45%),
-        radial-gradient(circle at 80% 15%, rgba(167, 139, 250, 0.24) 0%, transparent 48%),
-        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.2) 0%, transparent 50%),
-        linear-gradient(160deg, #07191a 0%, #0d2b26 42%, #13213c 78%, #071614 100%);
+        radial-gradient(ellipse at 50% 8%, rgba(167, 243, 208, 0.25) 0%, rgba(16, 185, 129, 0.08) 38%, transparent 65%),
+        radial-gradient(circle at 18% 22%, rgba(52, 211, 153, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 82% 20%, rgba(139, 92, 246, 0.18) 0%, transparent 45%),
+        linear-gradient(180deg, #092421 0%, #0d3328 40%, #0b291f 75%, #051410 100%);
       position: relative;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.85);
+    }
+
+    /* 森林背景圖層容器 */
+    .forest-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    /* 丁達爾樹林光束 */
+    .sunbeam {
+      position: absolute;
+      top: -15%;
+      width: 14%;
+      height: 120%;
+      background: linear-gradient(180deg, rgba(254, 249, 195, 0.14) 0%, rgba(110, 231, 183, 0.06) 55%, transparent 100%);
+      transform-origin: top center;
+      filter: blur(10px);
+    }
+    .sunbeam.b1 { left: 16%; transform: rotate(-16deg); }
+    .sunbeam.b2 { left: 46%; width: 18%; transform: rotate(-8deg); opacity: 0.85; }
+    .sunbeam.b3 { left: 74%; transform: rotate(12deg); opacity: 0.7; }
+
+    /* 三層樹林剪影 SVG */
+    .forest-svg {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* 森林低空薄霧 */
+    .forest-mist {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 36%;
+      background: linear-gradient(180deg, transparent 0%, rgba(110, 231, 183, 0.08) 45%, rgba(6, 32, 24, 0.55) 100%);
+      z-index: 1;
+      pointer-events: none;
     }
 
     /* 魔法森林漂浮光點 */
@@ -65,32 +110,33 @@
       inset: 0;
       pointer-events: none;
       overflow: hidden;
-      z-index: 1;
+      z-index: 2;
     }
 
     .firefly {
       position: absolute;
       border-radius: 50%;
-      background: radial-gradient(circle, #fef08a 0%, rgba(110, 231, 183, 0.7) 45%, transparent 75%);
+      background: radial-gradient(circle, #fef08a 0%, rgba(110, 231, 183, 0.75) 45%, transparent 75%);
       opacity: 0;
       animation: floatGlow linear infinite;
     }
 
     @keyframes floatGlow {
       0% { transform: translateY(20px) scale(0.6); opacity: 0; }
-      25% { opacity: 0.85; }
-      75% { opacity: 0.6; }
-      100% { transform: translateY(-90px) translateX(24px) scale(1.1); opacity: 0; }
+      25% { opacity: 0.9; }
+      75% { opacity: 0.65; }
+      100% { transform: translateY(-95px) translateX(26px) scale(1.1); opacity: 0; }
     }
 
     /* 頂部標題列 */
     .header {
-      height: 11%;
-      padding: 0 2.5%;
+      height: 11.5%;
+      padding: 0 2.2%;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(6, 20, 18, 0.75);
+      gap: 12px;
+      background: rgba(5, 22, 17, 0.78);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid rgba(110, 231, 183, 0.25);
       z-index: 10;
@@ -99,54 +145,74 @@
     .header-left {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
+      flex-shrink: 0;
     }
 
     .grade-badge {
       background: linear-gradient(135deg, #fde68a 0%, #f59e0b 100%);
       color: #14261f;
       font-weight: 900;
-      font-size: 1.35vw;
-      padding: 0.28em 0.9em;
+      font-size: 1.3vw;
+      padding: 0.25em 0.85em;
       border-radius: 999px;
       letter-spacing: 1px;
       box-shadow: 0 0 16px rgba(251, 191, 36, 0.5);
     }
 
-    .title {
-      font-size: 1.85vw;
-      font-weight: 800;
-      letter-spacing: 2px;
-      text-shadow: 0 0 14px rgba(110, 231, 183, 0.55);
+    .title-group {
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
     }
 
-    .header-right {
+    .title {
+      font-size: 1.6vw;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-shadow: 0 0 14px rgba(110, 231, 183, 0.55);
+      line-height: 1.15;
+    }
+
+    .update-time {
+      font-size: 0.7vw;
+      color: var(--text-muted);
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    /* 右上方：樹苗演化階段精簡圖例 */
+    .stage-legend {
       display: flex;
       align-items: center;
-      gap: 14px;
-      font-size: 0.92vw;
-      color: var(--text-muted);
+      gap: 0.45vw;
+      flex-wrap: nowrap;
     }
 
-    .controls {
+    .legend-item {
       display: flex;
-      gap: 8px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.28em 0.6em;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(167, 243, 208, 0.22);
+      line-height: 1.2;
+      white-space: nowrap;
     }
 
-    .btn {
-      background: rgba(110, 231, 183, 0.14);
-      border: 1px solid rgba(110, 231, 183, 0.38);
-      color: #ecfdf5;
-      padding: 5px 11px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.82vw;
-      transition: all 0.2s;
+    .legend-top {
+      font-size: 0.76vw;
+      font-weight: 800;
+      color: #fef3c7;
     }
 
-    .btn:hover {
-      background: rgba(110, 231, 183, 0.28);
-      box-shadow: 0 0 10px rgba(110, 231, 183, 0.4);
+    .legend-range {
+      font-size: 0.62vw;
+      color: #a7f3d0;
+      opacity: 0.9;
+      margin-top: 1px;
     }
 
     /* 10秒切換倒數進度條 */
@@ -212,7 +278,7 @@
       align-items: center;
       justify-content: space-between;
       border: 1.5px solid var(--card-border);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.16);
       position: relative;
       overflow: hidden;
     }
@@ -302,12 +368,12 @@
     }
 
     /* 6 大等級顏色 */
-    .lv-1 { background: #65a30d; } /* 萌光小綠芽 */
-    .lv-2 { background: #d97706; } /* 暖光小樹苗 */
-    .lv-3 { background: #059669; } /* 向陽大樹冠 */
-    .lv-4 { background: #9333ea; } /* 繁花魔法樹 */
-    .lv-5 { background: #e11d48; } /* 彩色五星大樹 */
-    .lv-6 { background: linear-gradient(135deg, #4f46e5, #eab308); box-shadow: 0 0 8px rgba(250, 204, 21, 0.7); } /* 傳奇智慧神木 */
+    .lv-1 { background: #65a30d; }
+    .lv-2 { background: #d97706; }
+    .lv-3 { background: #059669; }
+    .lv-4 { background: #9333ea; }
+    .lv-5 { background: #e11d48; }
+    .lv-6 { background: linear-gradient(135deg, #4f46e5, #eab308); box-shadow: 0 0 8px rgba(250, 204, 21, 0.7); }
 
     /* 底部指示點 */
     .footer {
@@ -316,7 +382,7 @@
       justify-content: center;
       align-items: center;
       gap: 12px;
-      background: rgba(6, 20, 18, 0.55);
+      background: rgba(5, 20, 15, 0.6);
       z-index: 10;
     }
 
@@ -340,19 +406,103 @@
 <body>
 
   <div class="stage-16-9" id="app">
+    <!-- 魔法森林景深背景 -->
+    <div class="forest-bg">
+      <div class="sunbeam b1"></div>
+      <div class="sunbeam b2"></div>
+      <div class="sunbeam b3"></div>
+
+      <svg class="forest-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+        <!-- 遠景松樹剪影 -->
+        <g fill="#0f3d30" opacity="0.55">
+          <polygon points="80,900 130,360 180,900"/>
+          <polygon points="210,900 265,410 320,900"/>
+          <polygon points="360,900 420,330 480,900"/>
+          <polygon points="560,900 615,390 670,900"/>
+          <polygon points="760,900 815,350 870,900"/>
+          <polygon points="940,900 1000,400 1060,900"/>
+          <polygon points="1130,900 1190,340 1250,900"/>
+          <polygon points="1310,900 1365,380 1420,900"/>
+          <polygon points="1460,900 1520,320 1580,900"/>
+        </g>
+
+        <!-- 中景森林山丘與樹木 -->
+        <path d="M0,740 Q350,650 760,720 T1600,680 L1600,900 L0,900 Z" fill="#0b2d23" opacity="0.85"/>
+        <g fill="#0a281f" opacity="0.9">
+          <rect x="115" y="520" width="24" height="380" rx="6"/>
+          <circle cx="127" cy="495" r="78"/>
+          <circle cx="80" cy="530" r="52"/>
+          <circle cx="176" cy="525" r="56"/>
+
+          <rect x="440" y="560" width="22" height="340" rx="6"/>
+          <circle cx="451" cy="540" r="68"/>
+          <circle cx="408" cy="568" r="46"/>
+
+          <rect x="1110" y="545" width="26" height="355" rx="6"/>
+          <circle cx="1123" cy="520" r="82"/>
+          <circle cx="1175" cy="555" r="54"/>
+
+          <rect x="1420" y="500" width="30" height="400" rx="6"/>
+          <circle cx="1435" cy="475" r="88"/>
+          <circle cx="1378" cy="515" r="58"/>
+          <circle cx="1490" cy="510" r="60"/>
+        </g>
+
+        <!-- 前景左右大樹幹與枝葉 -->
+        <g fill="#051a14">
+          <path d="M0,0 L70,0 L55,340 Q48,580 95,900 L0,900 Z"/>
+          <path d="M40,220 Q150,180 240,250 Q160,240 48,270 Z"/>
+          <circle cx="160" cy="140" r="110" opacity="0.9"/>
+          <circle cx="60" cy="80" r="130" opacity="0.95"/>
+
+          <path d="M1600,0 L1525,0 L1540,360 Q1550,600 1500,900 L1600,900 Z"/>
+          <path d="M1555,200 Q1450,165 1350,235 Q1440,225 1545,255 Z"/>
+          <circle cx="1440" cy="130" r="115" opacity="0.9"/>
+          <circle cx="1540" cy="70" r="135" opacity="0.95"/>
+        </g>
+
+        <!-- 底部草叢地景 -->
+        <path d="M0,845 Q120,805 240,835 T480,830 T720,840 T960,825 T1200,838 T1440,820 T1600,835 L1600,900 L0,900 Z" fill="#041510"/>
+      </svg>
+    </div>
+
+    <div class="forest-mist"></div>
     <div class="fireflies" id="fireflies"></div>
 
     <div class="header">
       <div class="header-left">
         <span class="grade-badge" id="currentGradeBadge">七年級</span>
-        <h1 class="title">✨ 光之森林・小樹林積分榜 ✨</h1>
+        <div class="title-group" onclick="toggleFullscreen()" title="點擊切換全螢幕">
+          <h1 class="title">✨ 光之森林・小樹林積分榜</h1>
+          <span class="update-time" id="updateTime">更新時間：載入中...</span>
+        </div>
       </div>
-      <div class="header-right">
-        <span id="updateTime">更新時間：載入中...</span>
-        <div class="controls">
-          <button class="btn" id="toggleBtn" onclick="toggleAutoPlay()">⏸ 暫停</button>
-          <button class="btn" onclick="nextPage()">⏭ 下一頁</button>
-          <button class="btn" onclick="toggleFullscreen()">⛶ 全螢幕</button>
+
+      <!-- 右上方：樹苗演化階段精簡圖例 -->
+      <div class="stage-legend">
+        <div class="legend-item">
+          <span class="legend-top">🌱 Lv.1 綠芽</span>
+          <span class="legend-range">0~2,000</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-top">🌿 Lv.2 樹苗</span>
+          <span class="legend-range">2,001~5,000</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-top">🌳 Lv.3 樹冠</span>
+          <span class="legend-range">5,001~10,000</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-top">🌸 Lv.4 繁花</span>
+          <span class="legend-range">10,001~18,000</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-top">⭐ Lv.5 五星</span>
+          <span class="legend-range">18,001~30,000</span>
+        </div>
+        <div class="legend-item">
+          <span class="legend-top">👑 Lv.6 神木</span>
+          <span class="legend-range">30,001+</span>
         </div>
       </div>
     </div>
@@ -369,7 +519,6 @@
     const SLIDE_DURATION = 10000;
     const GRADES = ['七年級', '八年級', '九年級'];
     let currentIndex = 0;
-    let isPlaying = true;
     let startTime = Date.now();
     let timerId = null;
 
@@ -396,7 +545,7 @@
     // 生成魔法森林漂浮螢火蟲
     function createFireflies() {
       const container = document.getElementById('fireflies');
-      for (let i = 0; i < 28; i++) {
+      for (let i = 0; i < 34; i++) {
         const dot = document.createElement('div');
         dot.className = 'firefly';
         const size = 4 + Math.random() * 8;
@@ -489,12 +638,6 @@
       goToPage((currentIndex + 1) % GRADES.length);
     }
 
-    function toggleAutoPlay() {
-      isPlaying = !isPlaying;
-      document.getElementById('toggleBtn').textContent = isPlaying ? '⏸ 暫停' : '▶ 繼續';
-      if (isPlaying) startTime = Date.now();
-    }
-
     function toggleFullscreen() {
       if (!document.fullscreenElement) {
         document.documentElement.requestFullscreen();
@@ -507,7 +650,6 @@
       clearInterval(timerId);
       startTime = Date.now();
       timerId = setInterval(() => {
-        if (!isPlaying) return;
         const elapsed = Date.now() - startTime;
         const percent = Math.min((elapsed / SLIDE_DURATION) * 100, 100);
         document.getElementById('progressBar').style.width = `${percent}%`;
