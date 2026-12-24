@@ -1,178 +1,262 @@
 {
-  "updatedAt": "2026-12-24 16:30",
+  "updatedAt": "2026-12-24 16:38",
   "grades": {
     "七年級": [
       {
         "className": "701",
-        "score": 0
+        "treeName": "書研室",
+        "books": 195,
+        "score": 9950
       },
       {
         "className": "702",
-        "score": 0
+        "treeName": "雷霆小樹",
+        "books": 114,
+        "score": 5900
       },
       {
         "className": "703",
-        "score": 0
+        "treeName": "覓知樹",
+        "books": 493,
+        "score": 24850
       },
       {
         "className": "704",
-        "score": 0
+        "treeName": "小樹之森",
+        "books": 166,
+        "score": 8500
       },
       {
         "className": "705",
-        "score": 0
+        "treeName": "五光十閱",
+        "books": 256,
+        "score": 13000
       },
       {
         "className": "706",
-        "score": 0
+        "treeName": "智慧傳奇巨木",
+        "books": 350,
+        "score": 17700
       },
       {
         "className": "707",
-        "score": 0
+        "treeName": "神仙樹",
+        "books": 259,
+        "score": 13180
       },
       {
         "className": "708",
-        "score": 0
+        "treeName": "咕咕嘎嘎教會神木",
+        "books": 289,
+        "score": 14650
       },
       {
         "className": "709",
-        "score": 0
+        "treeName": "森語樹",
+        "books": 35,
+        "score": 1950
       },
       {
         "className": "710",
-        "score": 0
+        "treeName": "高麗菜",
+        "books": 181,
+        "score": 9250
       },
       {
         "className": "711",
-        "score": 0
+        "treeName": "向陽",
+        "books": 152,
+        "score": 7800
       },
       {
         "className": "712",
-        "score": 0
+        "treeName": "樹學老師",
+        "books": 166,
+        "score": 8530
       },
       {
         "className": "713",
-        "score": 0
+        "treeName": "知春",
+        "books": 147,
+        "score": 7550
       },
       {
         "className": "714",
-        "score": 0
+        "treeName": "烏龜",
+        "books": 6,
+        "score": 500
       }
     ],
     "八年級": [
       {
         "className": "801",
-        "score": 0
+        "treeName": "不一般的一班小樹",
+        "books": 261,
+        "score": 13250
       },
       {
         "className": "802",
-        "score": 0
+        "treeName": "崴孟星球的幸福樹",
+        "books": 29,
+        "score": 1650
       },
       {
         "className": "803",
-        "score": 0
+        "treeName": "宇恩小樹",
+        "books": 2,
+        "score": 300
       },
       {
         "className": "804",
-        "score": 0
+        "treeName": "Change",
+        "books": 6,
+        "score": 500
       },
       {
         "className": "805",
-        "score": 0
+        "treeName": "愛讀樹",
+        "books": 47,
+        "score": 2550
       },
       {
         "className": "806",
-        "score": 0
+        "treeName": "調校成功",
+        "books": 51,
+        "score": 2750
       },
       {
         "className": "807",
-        "score": 0
+        "treeName": "飛翔戰隊",
+        "books": 64,
+        "score": 3400
       },
       {
         "className": "808",
-        "score": 0
+        "treeName": "大書藥局",
+        "books": 28,
+        "score": 1600
       },
       {
         "className": "809",
-        "score": 0
+        "treeName": "好意樹",
+        "books": 307,
+        "score": 23110
       },
       {
         "className": "810",
-        "score": 0
+        "treeName": "810木頭人小樹",
+        "books": 7,
+        "score": 550
       },
       {
         "className": "811",
-        "score": 0
+        "treeName": "書入中",
+        "books": 30,
+        "score": 1700
       },
       {
         "className": "812",
-        "score": 0
+        "treeName": "時空漫遊樹",
+        "books": 6,
+        "score": 530
       },
       {
         "className": "813",
-        "score": 0
+        "treeName": "閩術神木",
+        "books": 98,
+        "score": 5100
       },
       {
         "className": "814",
-        "score": 0
+        "treeName": "so long tree",
+        "books": 0,
+        "score": 200
       }
     ],
     "九年級": [
       {
         "className": "901",
-        "score": 0
+        "treeName": "樹坡愛逗的笑容",
+        "books": 44,
+        "score": 4400
       },
       {
         "className": "902",
-        "score": 0
+        "treeName": "902",
+        "books": 2,
+        "score": 200
       },
       {
         "className": "903",
+        "treeName": "903",
+        "books": 0,
         "score": 0
       },
       {
         "className": "904",
-        "score": 0
+        "treeName": "904",
+        "books": 4,
+        "score": 400
       },
       {
         "className": "905",
-        "score": 0
+        "treeName": "閃耀小樹",
+        "books": 114,
+        "score": 11900
       },
       {
         "className": "906",
-        "score": 0
+        "treeName": "青埔906未來之樹",
+        "books": 112,
+        "score": 11600
       },
       {
         "className": "907",
-        "score": 0
+        "treeName": "907",
+        "books": 11,
+        "score": 1100
       },
       {
         "className": "908",
-        "score": 0
+        "treeName": "星晨閱讀",
+        "books": 2,
+        "score": 600
       },
       {
         "className": "909",
-        "score": 0
+        "treeName": "909",
+        "books": 31,
+        "score": 3100
       },
       {
         "className": "910",
-        "score": 0
+        "treeName": "910",
+        "books": 10,
+        "score": 1000
       },
       {
         "className": "911",
-        "score": 0
+        "treeName": "911",
+        "books": 40,
+        "score": 4000
       },
       {
         "className": "912",
+        "treeName": "912",
+        "books": 0,
         "score": 0
       },
       {
         "className": "913",
-        "score": 0
+        "treeName": "913",
+        "books": 6,
+        "score": 600
       },
       {
         "className": "914",
-        "score": 0
+        "treeName": "914",
+        "books": 34,
+        "score": 4060
       }
     ]
   }
