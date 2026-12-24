@@ -2,17 +2,26 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>光之森林 - 班級積分展示看板</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>光之森林・閱讀小樹林積分榜</title>
+
+  <!-- Android PWA 設定 -->
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0b1f1a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="icon" href="https://lh3.googleusercontent.com/d/1SLhrpKllth6EFNJ_NxWUie72kJGVvEPc" />
+  <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1SLhrpKllth6EFNJ_NxWUie72kJGVvEPc" />
+
   <style>
     :root {
-      --bg-dark: #102a1d;
-      --bg-card: rgba(255, 255, 255, 0.92);
-      --accent-green: #2d6a4f;
-      --accent-light: #74c69d;
-      --accent-gold: #e9c46a;
-      --text-main: #1b4332;
-      --text-muted: #52796f;
+      --bg-void: #061311;
+      --card-bg: rgba(14, 38, 33, 0.72);
+      --card-border: rgba(167, 243, 208, 0.28);
+      --gold: #fcd34d;
+      --mint: #6ee7b7;
+      --text-light: #ecfdf5;
+      --text-muted: #a7f3d0;
     }
 
     * {
@@ -22,28 +31,56 @@
     }
 
     body {
-      background-color: #081c15;
+      background-color: var(--bg-void);
       font-family: "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, sans-serif;
       display: flex;
       justify-content: center;
       align-items: center;
       min-height: 100vh;
       overflow: hidden;
-      color: var(--text-main);
+      color: var(--text-light);
     }
 
-    /* 16:9 嚴格比例主容器 */
+    /* 16:9 魔法奇幻森林主舞台 */
     .stage-16-9 {
       width: 100vw;
       max-width: 177.78vh;
       height: 56.25vw;
       max-height: 100vh;
-      background: linear-gradient(135deg, #d8f3dc 0%, #b7e4c7 45%, #95d5b2 100%);
+      background:
+        radial-gradient(circle at 20% 25%, rgba(52, 211, 153, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 80% 15%, rgba(167, 139, 250, 0.24) 0%, transparent 48%),
+        radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.2) 0%, transparent 50%),
+        linear-gradient(160deg, #07191a 0%, #0d2b26 42%, #13213c 78%, #071614 100%);
       position: relative;
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.8);
+    }
+
+    /* 魔法森林漂浮光點 */
+    .fireflies {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .firefly {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fef08a 0%, rgba(110, 231, 183, 0.7) 45%, transparent 75%);
+      opacity: 0;
+      animation: floatGlow linear infinite;
+    }
+
+    @keyframes floatGlow {
+      0% { transform: translateY(20px) scale(0.6); opacity: 0; }
+      25% { opacity: 0.85; }
+      75% { opacity: 0.6; }
+      100% { transform: translateY(-90px) translateX(24px) scale(1.1); opacity: 0; }
     }
 
     /* 頂部標題列 */
@@ -53,10 +90,10 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(27, 67, 50, 0.92);
-      color: #f8f9fa;
+      background: rgba(6, 20, 18, 0.75);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(110, 231, 183, 0.25);
       z-index: 10;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     }
 
     .header-left {
@@ -66,27 +103,29 @@
     }
 
     .grade-badge {
-      background: var(--accent-gold);
-      color: #1b4332;
-      font-weight: 800;
-      font-size: 1.4vw;
-      padding: 0.3em 0.9em;
+      background: linear-gradient(135deg, #fde68a 0%, #f59e0b 100%);
+      color: #14261f;
+      font-weight: 900;
+      font-size: 1.35vw;
+      padding: 0.28em 0.9em;
       border-radius: 999px;
       letter-spacing: 1px;
+      box-shadow: 0 0 16px rgba(251, 191, 36, 0.5);
     }
 
     .title {
-      font-size: 1.9vw;
-      font-weight: 700;
+      font-size: 1.85vw;
+      font-weight: 800;
       letter-spacing: 2px;
+      text-shadow: 0 0 14px rgba(110, 231, 183, 0.55);
     }
 
     .header-right {
       display: flex;
       align-items: center;
-      gap: 16px;
-      font-size: 1vw;
-      color: #d8f3dc;
+      gap: 14px;
+      font-size: 0.92vw;
+      color: var(--text-muted);
     }
 
     .controls {
@@ -95,32 +134,34 @@
     }
 
     .btn {
-      background: rgba(255, 255, 255, 0.15);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      color: #fff;
-      padding: 4px 12px;
-      border-radius: 6px;
+      background: rgba(110, 231, 183, 0.14);
+      border: 1px solid rgba(110, 231, 183, 0.38);
+      color: #ecfdf5;
+      padding: 5px 11px;
+      border-radius: 8px;
       cursor: pointer;
-      font-size: 0.85vw;
-      transition: background 0.2s;
+      font-size: 0.82vw;
+      transition: all 0.2s;
     }
 
     .btn:hover {
-      background: rgba(255, 255, 255, 0.3);
+      background: rgba(110, 231, 183, 0.28);
+      box-shadow: 0 0 10px rgba(110, 231, 183, 0.4);
     }
 
     /* 10秒切換倒數進度條 */
     .progress-bar-container {
       width: 100%;
-      height: 5px;
-      background: rgba(255, 255, 255, 0.25);
+      height: 4px;
+      background: rgba(255, 255, 255, 0.12);
       z-index: 10;
     }
 
     .progress-bar {
       height: 100%;
       width: 0%;
-      background: var(--accent-gold);
+      background: linear-gradient(90deg, #34d399, #fcd34d, #c084fc);
+      box-shadow: 0 0 8px rgba(252, 211, 77, 0.8);
       transition: width 0.1s linear;
     }
 
@@ -129,18 +170,19 @@
       flex: 1;
       position: relative;
       overflow: hidden;
+      z-index: 5;
     }
 
     .grade-page {
       position: absolute;
       inset: 0;
-      padding: 2% 2.5%;
+      padding: 1.8% 2.2%;
       display: grid;
       grid-template-columns: repeat(7, 1fr);
       grid-template-rows: repeat(2, 1fr);
-      gap: 1.4%;
+      gap: 1.2%;
       opacity: 0;
-      transform: translateX(60px) scale(0.96);
+      transform: translateX(70px) scale(0.95);
       pointer-events: none;
       transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
                   transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
@@ -155,48 +197,89 @@
 
     .grade-page.exit-left {
       opacity: 0;
-      transform: translateX(-60px) scale(0.96);
+      transform: translateX(-70px) scale(0.95);
       z-index: 1;
     }
 
-    /* 單一班級卡片 */
+    /* 魔法玻璃擬態班級卡片 */
     .class-card {
-      background: var(--bg-card);
-      border-radius: 14px;
-      padding: 8% 6%;
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border-radius: 16px;
+      padding: 6.5% 5%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 6px 16px rgba(27, 67, 50, 0.12);
-      border: 2px solid rgba(255, 255, 255, 0.8);
+      border: 1.5px solid var(--card-border);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.15);
       position: relative;
       overflow: hidden;
     }
 
+    .class-header {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 4px;
+    }
+
     .class-name {
-      font-size: 1.35vw;
+      font-size: 1.12vw;
       font-weight: 800;
-      color: var(--text-main);
-      background: #e9f5db;
-      padding: 2px 12px;
+      color: #fef3c7;
+      background: rgba(16, 185, 129, 0.25);
+      border: 1px solid rgba(110, 231, 183, 0.4);
+      padding: 1px 8px;
       border-radius: 99px;
     }
 
-    .tree-box {
-      flex: 1;
-      width: 100%;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 4px 0;
+    .lv-badge {
+      font-size: 0.78vw;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      color: #fff;
     }
 
-    .tree-svg {
-      width: 85%;
+    /* 原網站圓形樹苗頭像 */
+    .tree-avatar-wrap {
+      position: relative;
+      width: 72%;
+      aspect-ratio: 1 / 1;
+      max-height: 48%;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(135deg, rgba(110, 231, 183, 0.8), rgba(192, 132, 252, 0.7), rgba(252, 211, 77, 0.8));
+      box-shadow: 0 0 18px rgba(110, 231, 183, 0.35);
+      margin: 2% 0;
+    }
+
+    .tree-avatar {
+      width: 100%;
       height: 100%;
-      max-height: 120px;
-      filter: drop-shadow(0 4px 4px rgba(0, 0, 0, 0.08));
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: #0d2b26;
+    }
+
+    /* 小樹專屬名字木牌 */
+    .tree-name {
+      font-size: 0.92vw;
+      font-weight: 700;
+      color: #fef3c7;
+      background: linear-gradient(180deg, #5c4028 0%, #3a2617 100%);
+      border: 1px solid #b8916d;
+      padding: 2px 10px;
+      border-radius: 8px;
+      max-width: 96%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.85);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
     }
 
     .score-area {
@@ -205,33 +288,26 @@
     }
 
     .score-value {
-      font-size: 1.6vw;
+      font-size: 1.45vw;
       font-weight: 900;
-      color: #2d6a4f;
+      color: #fde68a;
+      text-shadow: 0 0 10px rgba(251, 191, 36, 0.45);
       line-height: 1.1;
     }
 
-    .score-label {
-      font-size: 0.75vw;
-      color: var(--text-muted);
+    .score-sub {
+      font-size: 0.72vw;
+      color: #a7f3d0;
+      margin-top: 2px;
     }
 
-    .level-tag {
-      margin-top: 4px;
-      display: inline-block;
-      font-size: 0.82vw;
-      font-weight: 700;
-      padding: 2px 10px;
-      border-radius: 6px;
-      color: #fff;
-    }
-
-    /* 等級標籤顏色 */
-    .lv-1 { background: #8d6e63; } /* 種子/萌芽 */
-    .lv-2 { background: #7cb342; } /* 幼苗 */
-    .lv-3 { background: #2e7d32; } /* 小樹 */
-    .lv-4 { background: #00796b; } /* 大樹 */
-    .lv-5 { background: #f57f17; box-shadow: 0 0 8px rgba(245, 127, 23, 0.5); } /* 光之神木 */
+    /* 6 大等級顏色 */
+    .lv-1 { background: #65a30d; } /* 萌光小綠芽 */
+    .lv-2 { background: #d97706; } /* 暖光小樹苗 */
+    .lv-3 { background: #059669; } /* 向陽大樹冠 */
+    .lv-4 { background: #9333ea; } /* 繁花魔法樹 */
+    .lv-5 { background: #e11d48; } /* 彩色五星大樹 */
+    .lv-6 { background: linear-gradient(135deg, #4f46e5, #eab308); box-shadow: 0 0 8px rgba(250, 204, 21, 0.7); } /* 傳奇智慧神木 */
 
     /* 底部指示點 */
     .footer {
@@ -240,37 +316,41 @@
       justify-content: center;
       align-items: center;
       gap: 12px;
-      background: rgba(255, 255, 255, 0.45);
+      background: rgba(6, 20, 18, 0.55);
+      z-index: 10;
     }
 
     .dot {
       width: 10px;
       height: 10px;
       border-radius: 50%;
-      background: rgba(27, 67, 50, 0.3);
+      background: rgba(167, 243, 208, 0.3);
       cursor: pointer;
       transition: all 0.3s;
     }
 
     .dot.active {
-      width: 28px;
+      width: 30px;
       border-radius: 5px;
-      background: var(--accent-green);
+      background: var(--gold);
+      box-shadow: 0 0 10px rgba(252, 211, 77, 0.7);
     }
   </style>
 </head>
 <body>
 
   <div class="stage-16-9" id="app">
+    <div class="fireflies" id="fireflies"></div>
+
     <div class="header">
       <div class="header-left">
         <span class="grade-badge" id="currentGradeBadge">七年級</span>
-        <h1 class="title">光之森林・小樹林積分榜</h1>
+        <h1 class="title">✨ 光之森林・小樹林積分榜 ✨</h1>
       </div>
       <div class="header-right">
         <span id="updateTime">更新時間：載入中...</span>
         <div class="controls">
-          <button class="btn" id="toggleBtn" onclick="toggleAutoPlay()">⏸ 暫停輪播</button>
+          <button class="btn" id="toggleBtn" onclick="toggleAutoPlay()">⏸ 暫停</button>
           <button class="btn" onclick="nextPage()">⏭ 下一頁</button>
           <button class="btn" onclick="toggleFullscreen()">⛶ 全螢幕</button>
         </div>
@@ -281,125 +361,67 @@
       <div class="progress-bar" id="progressBar"></div>
     </div>
 
-    <div class="viewport" id="viewport">
-      <!-- 動態生成三個年級的頁面 -->
-    </div>
-
-    <div class="footer" id="dotsContainer">
-      <!-- 動態生成頁碼指示點 -->
-    </div>
+    <div class="viewport" id="viewport"></div>
+    <div class="footer" id="dotsContainer"></div>
   </div>
 
   <script>
-    const SLIDE_DURATION = 10000; // 10秒切換
+    const SLIDE_DURATION = 10000;
     const GRADES = ['七年級', '八年級', '九年級'];
     let currentIndex = 0;
     let isPlaying = true;
     let startTime = Date.now();
     let timerId = null;
 
-    // 依據積分決定樹的等級與樣式
-    function getTreeInfo(score) {
-      if (score >= 800) {
-        return { level: 5, name: 'Lv.5 光之神木', cls: 'lv-5', svg: getTreeSVG(5) };
-      } else if (score >= 600) {
-        return { level: 4, name: 'Lv.4 茂密大樹', cls: 'lv-4', svg: getTreeSVG(4) };
-      } else if (score >= 400) {
-        return { level: 3, name: 'Lv.3 茁壯小樹', cls: 'lv-3', svg: getTreeSVG(3) };
-      } else if (score >= 200) {
-        return { level: 2, name: 'Lv.2 活力幼苗', cls: 'lv-2', svg: getTreeSVG(2) };
-      } else {
-        return { level: 1, name: 'Lv.1 希望種子', cls: 'lv-1', svg: getTreeSVG(1) };
+    // 原網站 6 種樹苗形態圖片
+    const STAGE_IMAGES = {
+      1: "https://lh3.googleusercontent.com/d/11hkjP_7mM39hNmLOhOI7t6TdM8NYgzZa",
+      2: "https://lh3.googleusercontent.com/d/1CM_9eNJr-B7R1F0pOUrPUpexEYWATPQX",
+      3: "https://lh3.googleusercontent.com/d/1ZSRuqDtklx_PBhaiDWiEXeu-B43JwARb",
+      4: "https://lh3.googleusercontent.com/d/1SLhrpKllth6EFNJ_NxWUie72kJGVvEPc",
+      5: "https://lh3.googleusercontent.com/d/1vh4_-mYTopMkyjIWvzi1XeySgPw5ZELZ",
+      6: "https://lh3.googleusercontent.com/d/1wiQzPRiM47AyAOnwyYOzx64_BMFGNt3R"
+    };
+
+    // 依據原網站門檻決定 6 大等級
+    function getStageInfo(points) {
+      if (points >= 30001) return { level: 6, icon: '👑', name: '傳奇智慧神木', cls: 'lv-6', img: STAGE_IMAGES[6] };
+      if (points >= 18001) return { level: 5, icon: '⭐', name: '彩色五星大樹', cls: 'lv-5', img: STAGE_IMAGES[5] };
+      if (points >= 10001) return { level: 4, icon: '🌸', name: '繁花魔法樹', cls: 'lv-4', img: STAGE_IMAGES[4] };
+      if (points >= 5001)  return { level: 3, icon: '🌳', name: '向陽大樹冠', cls: 'lv-3', img: STAGE_IMAGES[3] };
+      if (points >= 2001)  return { level: 2, icon: '🌿', name: '暖光小樹苗', cls: 'lv-2', img: STAGE_IMAGES[2] };
+      return { level: 1, icon: '🌱', name: '萌光小綠芽', cls: 'lv-1', img: STAGE_IMAGES[1] };
+    }
+
+    // 生成魔法森林漂浮螢火蟲
+    function createFireflies() {
+      const container = document.getElementById('fireflies');
+      for (let i = 0; i < 28; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'firefly';
+        const size = 4 + Math.random() * 8;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.top = `${15 + Math.random() * 85}%`;
+        dot.style.animationDuration = `${6 + Math.random() * 8}s`;
+        dot.style.animationDelay = `${Math.random() * 8}s`;
+        container.appendChild(dot);
       }
     }
 
-    // 5 個等級的向量樹木 SVG
-    function getTreeSVG(level) {
-      const ground = `<ellipse cx="50" cy="92" rx="30" ry="6" fill="#795548" opacity="0.25"/>`;
-      if (level === 1) {
-        return `<svg viewBox="0 0 100 100" class="tree-svg">${ground}
-          <ellipse cx="50" cy="84" rx="10" ry="7" fill="#8d6e63"/>
-          <path d="M50 78 Q50 66 42 62" stroke="#7cb342" stroke-width="3" fill="none" stroke-linecap="round"/>
-          <ellipse cx="40" cy="60" rx="6" ry="3.5" fill="#9ccc65" transform="rotate(-25 40 60)"/>
-        </svg>`;
-      }
-      if (level === 2) {
-        return `<svg viewBox="0 0 100 100" class="tree-svg">${ground}
-          <path d="M50 90 L50 56" stroke="#6d4c41" stroke-width="5" stroke-linecap="round"/>
-          <ellipse cx="38" cy="60" rx="12" ry="7" fill="#8bc34a" transform="rotate(-30 38 60)"/>
-          <ellipse cx="62" cy="56" rx="12" ry="7" fill="#7cb342" transform="rotate(30 62 56)"/>
-          <ellipse cx="50" cy="46" rx="9" ry="11" fill="#689f38"/>
-        </svg>`;
-      }
-      if (level === 3) {
-        return `<svg viewBox="0 0 100 100" class="tree-svg">${ground}
-          <rect x="45" y="54" width="10" height="36" rx="3" fill="#6d4c41"/>
-          <circle cx="50" cy="42" r="22" fill="#43a047"/>
-          <circle cx="34" cy="50" r="14" fill="#66bb6a"/>
-          <circle cx="66" cy="50" r="14" fill="#388e3c"/>
-          <circle cx="48" cy="30" r="14" fill="#81c784"/>
-        </svg>`;
-      }
-      if (level === 4) {
-        return `<svg viewBox="0 0 100 100" class="tree-svg">${ground}
-          <path d="M42 92 L45 50 L55 50 L58 92 Z" fill="#5d4037"/>
-          <circle cx="50" cy="36" r="26" fill="#2e7d32"/>
-          <circle cx="28" cy="46" r="18" fill="#388e3c"/>
-          <circle cx="72" cy="46" r="18" fill="#1b5e20"/>
-          <circle cx="42" cy="24" r="16" fill="#4caf50"/>
-          <circle cx="60" cy="28" r="15" fill="#66bb6a"/>
-          <circle cx="36" cy="40" r="3" fill="#ffeb3b"/>
-          <circle cx="62" cy="44" r="3" fill="#ffeb3b"/>
-        </svg>`;
-      }
-      // Level 5: 光之神木（發光金環與果實）
-      return `<svg viewBox="0 0 100 100" class="tree-svg">
-        <circle cx="50" cy="42" r="40" fill="#fff59d" opacity="0.45"/>
-        ${ground}
-        <path d="M38 92 L44 46 L56 46 L62 92 Z" fill="#4e342e"/>
-        <circle cx="50" cy="34" r="28" fill="#00695c"/>
-        <circle cx="26" cy="46" r="19" fill="#00796b"/>
-        <circle cx="74" cy="46" r="19" fill="#004d40"/>
-        <circle cx="50" cy="22" r="18" fill="#26a69a"/>
-        <circle cx="34" cy="32" r="4" fill="#ffd54f"/>
-        <circle cx="66" cy="30" r="4" fill="#ffd54f"/>
-        <circle cx="50" cy="42" r="4.5" fill="#fff176"/>
-        <circle cx="24" cy="48" r="3" fill="#ffe082"/>
-        <circle cx="74" cy="48" r="3" fill="#ffe082"/>
-      </svg>`;
-    }
-
-    // 產生備用模擬資料（當 data.json 尚未產生時使用）
-    function getMockData() {
-      const makeGrade = (prefix) =>
-        Array.from({ length: 14 }, (_, i) => ({
-          className: `${prefix}${String(i + 1).padStart(2, '0')}`,
-          score: Math.floor(150 + Math.random() * 750)
-        }));
-      return {
-        updatedAt: new Date().toLocaleString('zh-TW', { hour12: false }),
-        grades: {
-          '七年級': makeGrade('7'),
-          '八年級': makeGrade('8'),
-          '九年級': makeGrade('9')
-        }
-      };
-    }
-
-    // 載入資料並渲染畫面
     async function init() {
-      let data;
+      createFireflies();
       try {
         const res = await fetch('./data.json?t=' + Date.now());
         if (!res.ok) throw new Error('No data.json');
-        data = await res.json();
+        const data = await res.json();
+        document.getElementById('updateTime').textContent = `資料更新：${data.updatedAt}`;
+        renderPages(data.grades);
+        startLoop();
       } catch (e) {
-        data = getMockData();
+        document.getElementById('updateTime').textContent = '無法載入 data.json';
       }
-
-      document.getElementById('updateTime').textContent = `資料更新：${data.updatedAt}`;
-      renderPages(data.grades);
-      startLoop();
     }
 
     function renderPages(gradesData) {
@@ -411,20 +433,28 @@
       GRADES.forEach((gradeName, idx) => {
         const page = document.createElement('div');
         page.className = `grade-page ${idx === 0 ? 'active' : ''}`;
-        page.dataset.index = idx;
 
         const classes = gradesData[gradeName] || [];
         classes.slice(0, 14).forEach((cls) => {
-          const tree = getTreeInfo(cls.score);
+          const score = Number(cls.score || 0);
+          const books = cls.books !== undefined ? cls.books : Math.floor(score / 50);
+          const treeName = cls.treeName || `${cls.className}小樹`;
+          const stage = getStageInfo(score);
+
           const card = document.createElement('div');
           card.className = 'class-card';
           card.innerHTML = `
-            <div class="class-name">${cls.className} 班</div>
-            <div class="tree-box">${tree.svg}</div>
+            <div class="class-header">
+              <span class="class-name">${cls.className}班</span>
+              <span class="lv-badge ${stage.cls}">${stage.icon} Lv.${stage.level}</span>
+            </div>
+            <div class="tree-avatar-wrap">
+              <img src="${stage.img}" alt="${treeName}" class="tree-avatar" referrerpolicy="no-referrer" loading="lazy" />
+            </div>
+            <div class="tree-name" title="${treeName}">${treeName}</div>
             <div class="score-area">
-              <div class="score-value">${cls.score}</div>
-              <div class="score-label">目前積分</div>
-              <span class="level-tag ${tree.cls}">${tree.name}</span>
+              <div class="score-value">${score.toLocaleString()}</div>
+              <div class="score-sub">${stage.name}・${books}冊</div>
             </div>
           `;
           page.appendChild(card);
@@ -461,7 +491,7 @@
 
     function toggleAutoPlay() {
       isPlaying = !isPlaying;
-      document.getElementById('toggleBtn').textContent = isPlaying ? '⏸ 暫停輪播' : '▶ 繼續輪播';
+      document.getElementById('toggleBtn').textContent = isPlaying ? '⏸ 暫停' : '▶ 繼續';
       if (isPlaying) startTime = Date.now();
     }
 
@@ -481,10 +511,13 @@
         const elapsed = Date.now() - startTime;
         const percent = Math.min((elapsed / SLIDE_DURATION) * 100, 100);
         document.getElementById('progressBar').style.width = `${percent}%`;
-        if (elapsed >= SLIDE_DURATION) {
-          nextPage();
-        }
+        if (elapsed >= SLIDE_DURATION) nextPage();
       }, 100);
+    }
+
+    // 註冊 PWA Service Worker
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
 
     init();
