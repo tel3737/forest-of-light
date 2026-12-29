@@ -15,9 +15,9 @@
 
   <style>
     :root {
-      --bg-void: #04100d;
-      --card-bg: rgba(10, 32, 26, 0.72);
-      --card-border: rgba(167, 243, 208, 0.3);
+      --bg-void: #030d0b;
+      --card-bg: rgba(9, 28, 26, 0.72);
+      --card-border: rgba(167, 243, 208, 0.32);
       --gold: #fcd34d;
       --mint: #6ee7b7;
       --text-light: #ecfdf5;
@@ -48,10 +48,10 @@
       height: 56.25vw;
       max-height: 100vh;
       background:
-        radial-gradient(ellipse at 50% 8%, rgba(167, 243, 208, 0.25) 0%, rgba(16, 185, 129, 0.08) 38%, transparent 65%),
-        radial-gradient(circle at 18% 22%, rgba(52, 211, 153, 0.22) 0%, transparent 45%),
-        radial-gradient(circle at 82% 20%, rgba(139, 92, 246, 0.18) 0%, transparent 45%),
-        linear-gradient(180deg, #092421 0%, #0d3328 40%, #0b291f 75%, #051410 100%);
+        radial-gradient(ellipse at 50% 6%, rgba(196, 181, 253, 0.25) 0%, rgba(52, 211, 153, 0.14) 32%, transparent 62%),
+        radial-gradient(circle at 18% 24%, rgba(45, 212, 191, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 82% 20%, rgba(168, 85, 247, 0.22) 0%, transparent 45%),
+        linear-gradient(180deg, #0b1930 0%, #0d2f2b 38%, #09261e 74%, #04120e 100%);
       position: relative;
       display: flex;
       flex-direction: column;
@@ -68,21 +68,38 @@
       z-index: 0;
     }
 
-    /* 丁達爾樹林光束 */
+    /* 奇幻極光流動 */
+    .aurora {
+      position: absolute;
+      top: -10%;
+      left: -10%;
+      width: 120%;
+      height: 45%;
+      background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.16), rgba(167, 139, 250, 0.18), rgba(45, 212, 191, 0.14), transparent);
+      filter: blur(36px);
+      animation: auroraDrift 14s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraDrift {
+      0% { transform: translateX(-4%) skewY(-3deg); opacity: 0.65; }
+      100% { transform: translateX(4%) skewY(3deg); opacity: 0.95; }
+    }
+
+    /* 丁達爾月光光束 */
     .sunbeam {
       position: absolute;
       top: -15%;
       width: 14%;
-      height: 120%;
-      background: linear-gradient(180deg, rgba(254, 249, 195, 0.14) 0%, rgba(110, 231, 183, 0.06) 55%, transparent 100%);
+      height: 125%;
+      background: linear-gradient(180deg, rgba(254, 249, 195, 0.16) 0%, rgba(110, 231, 183, 0.06) 55%, transparent 100%);
       transform-origin: top center;
       filter: blur(10px);
     }
     .sunbeam.b1 { left: 16%; transform: rotate(-16deg); }
-    .sunbeam.b2 { left: 46%; width: 18%; transform: rotate(-8deg); opacity: 0.85; }
-    .sunbeam.b3 { left: 74%; transform: rotate(12deg); opacity: 0.7; }
+    .sunbeam.b2 { left: 46%; width: 18%; transform: rotate(-6deg); opacity: 0.85; }
+    .sunbeam.b3 { left: 74%; transform: rotate(12deg); opacity: 0.72; }
 
-    /* 三層樹林剪影 SVG */
+    /* 三層樹林與魔法元素 SVG */
     .forest-svg {
       position: absolute;
       bottom: 0;
@@ -92,19 +109,19 @@
       object-fit: cover;
     }
 
-    /* 森林低空薄霧 */
+    /* 森林低空發光薄霧 */
     .forest-mist {
       position: absolute;
       bottom: 0;
       left: 0;
       width: 100%;
       height: 36%;
-      background: linear-gradient(180deg, transparent 0%, rgba(110, 231, 183, 0.08) 45%, rgba(6, 32, 24, 0.55) 100%);
+      background: linear-gradient(180deg, transparent 0%, rgba(110, 231, 183, 0.09) 45%, rgba(6, 32, 24, 0.6) 100%);
       z-index: 1;
       pointer-events: none;
     }
 
-    /* 魔法森林漂浮光點 */
+    /* 魔法森林漂浮光點與孢子 */
     .fireflies {
       position: absolute;
       inset: 0;
@@ -116,16 +133,27 @@
     .firefly {
       position: absolute;
       border-radius: 50%;
-      background: radial-gradient(circle, #fef08a 0%, rgba(110, 231, 183, 0.75) 45%, transparent 75%);
       opacity: 0;
       animation: floatGlow linear infinite;
     }
 
+    .firefly.gold {
+      background: radial-gradient(circle, #fef08a 0%, rgba(110, 231, 183, 0.75) 45%, transparent 75%);
+    }
+
+    .firefly.purple {
+      background: radial-gradient(circle, #f5d0fe 0%, rgba(167, 139, 250, 0.75) 45%, transparent 75%);
+    }
+
+    .firefly.cyan {
+      background: radial-gradient(circle, #a5f3fc 0%, rgba(34, 211, 238, 0.7) 45%, transparent 75%);
+    }
+
     @keyframes floatGlow {
-      0% { transform: translateY(20px) scale(0.6); opacity: 0; }
-      25% { opacity: 0.9; }
-      75% { opacity: 0.65; }
-      100% { transform: translateY(-95px) translateX(26px) scale(1.1); opacity: 0; }
+      0% { transform: translateY(25px) scale(0.5); opacity: 0; }
+      25% { opacity: 0.92; }
+      75% { opacity: 0.68; }
+      100% { transform: translateY(-110px) translateX(28px) scale(1.15); opacity: 0; }
     }
 
     /* 頂部標題列 */
@@ -136,7 +164,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      background: rgba(5, 22, 17, 0.78);
+      background: rgba(5, 22, 17, 0.76);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid rgba(110, 231, 183, 0.25);
       z-index: 10;
@@ -278,7 +306,7 @@
       align-items: center;
       justify-content: space-between;
       border: 1.5px solid var(--card-border);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.16);
       position: relative;
       overflow: hidden;
     }
@@ -317,8 +345,8 @@
       max-height: 48%;
       border-radius: 50%;
       padding: 3px;
-      background: linear-gradient(135deg, rgba(110, 231, 183, 0.8), rgba(192, 132, 252, 0.7), rgba(252, 211, 77, 0.8));
-      box-shadow: 0 0 18px rgba(110, 231, 183, 0.35);
+      background: linear-gradient(135deg, rgba(110, 231, 183, 0.85), rgba(192, 132, 252, 0.75), rgba(252, 211, 77, 0.85));
+      box-shadow: 0 0 18px rgba(110, 231, 183, 0.38);
       margin: 2% 0;
     }
 
@@ -406,15 +434,36 @@
 <body>
 
   <div class="stage-16-9" id="app">
-    <!-- 魔法森林景深背景 -->
+    <!-- 魔法奇幻森林景深背景 -->
     <div class="forest-bg">
+      <div class="aurora"></div>
       <div class="sunbeam b1"></div>
       <div class="sunbeam b2"></div>
       <div class="sunbeam b3"></div>
 
       <svg class="forest-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fef9c3" stop-opacity="0.95"/>
+            <stop offset="35%" stop-color="#a7f3d0" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="shroomCyan" cx="50%" cy="30%" r="60%">
+            <stop offset="0%" stop-color="#67e8f9"/>
+            <stop offset="100%" stop-color="#0891b2"/>
+          </radialGradient>
+          <radialGradient id="shroomPurple" cx="50%" cy="30%" r="60%">
+            <stop offset="0%" stop-color="#e879f9"/>
+            <stop offset="100%" stop-color="#7e22ce"/>
+          </radialGradient>
+        </defs>
+
+        <!-- 魔法滿月與光暈 -->
+        <circle cx="800" cy="190" r="170" fill="url(#moonGlow)"/>
+        <circle cx="800" cy="190" r="56" fill="#fefce8" opacity="0.9"/>
+
         <!-- 遠景松樹剪影 -->
-        <g fill="#0f3d30" opacity="0.55">
+        <g fill="#0e3c31" opacity="0.55">
           <polygon points="80,900 130,360 180,900"/>
           <polygon points="210,900 265,410 320,900"/>
           <polygon points="360,900 420,330 480,900"/>
@@ -427,8 +476,8 @@
         </g>
 
         <!-- 中景森林山丘與樹木 -->
-        <path d="M0,740 Q350,650 760,720 T1600,680 L1600,900 L0,900 Z" fill="#0b2d23" opacity="0.85"/>
-        <g fill="#0a281f" opacity="0.9">
+        <path d="M0,740 Q350,650 760,720 T1600,680 L1600,900 L0,900 Z" fill="#0b2d23" opacity="0.86"/>
+        <g fill="#0a281f" opacity="0.92">
           <rect x="115" y="520" width="24" height="380" rx="6"/>
           <circle cx="127" cy="495" r="78"/>
           <circle cx="80" cy="530" r="52"/>
@@ -448,21 +497,46 @@
           <circle cx="1490" cy="510" r="60"/>
         </g>
 
-        <!-- 前景左右大樹幹與枝葉 -->
+        <!-- 前景左右大樹幹與垂墜藤蔓 -->
         <g fill="#051a14">
           <path d="M0,0 L70,0 L55,340 Q48,580 95,900 L0,900 Z"/>
           <path d="M40,220 Q150,180 240,250 Q160,240 48,270 Z"/>
           <circle cx="160" cy="140" r="110" opacity="0.9"/>
           <circle cx="60" cy="80" r="130" opacity="0.95"/>
+          <path d="M120,200 Q132,310 118,400" stroke="#06281f" stroke-width="4" fill="none"/>
+          <path d="M185,220 Q175,340 190,420" stroke="#06281f" stroke-width="3" fill="none"/>
 
           <path d="M1600,0 L1525,0 L1540,360 Q1550,600 1500,900 L1600,900 Z"/>
           <path d="M1555,200 Q1450,165 1350,235 Q1440,225 1545,255 Z"/>
           <circle cx="1440" cy="130" r="115" opacity="0.9"/>
           <circle cx="1540" cy="70" r="135" opacity="0.95"/>
+          <path d="M1480,200 Q1468,300 1485,390" stroke="#06281f" stroke-width="4" fill="none"/>
+          <path d="M1410,215 Q1422,320 1405,405" stroke="#06281f" stroke-width="3" fill="none"/>
         </g>
 
         <!-- 底部草叢地景 -->
         <path d="M0,845 Q120,805 240,835 T480,830 T720,840 T960,825 T1200,838 T1440,820 T1600,835 L1600,900 L0,900 Z" fill="#041510"/>
+
+        <!-- 左下與右下發光魔法蘑菇群 -->
+        <g opacity="0.92">
+          <!-- 左側螢光藍蘑菇 -->
+          <rect x="112" y="838" width="8" height="24" rx="3" fill="#cffafe"/>
+          <path d="M98,842 Q116,815 134,842 Z" fill="url(#shroomCyan)"/>
+          <circle cx="110" cy="832" r="2.2" fill="#fff"/>
+          <circle cx="122" cy="835" r="1.8" fill="#fff"/>
+
+          <rect x="142" y="846" width="6" height="18" rx="3" fill="#e0e7ff"/>
+          <path d="M132,849 Q145,830 158,849 Z" fill="url(#shroomPurple)"/>
+
+          <!-- 右側螢光紫與藍蘑菇 -->
+          <rect x="1450" y="835" width="9" height="28" rx="3" fill="#f3e8ff"/>
+          <path d="M1433,840 Q1454,810 1476,840 Z" fill="url(#shroomPurple)"/>
+          <circle cx="1447" cy="828" r="2.4" fill="#fff"/>
+          <circle cx="1462" cy="832" r="1.8" fill="#fff"/>
+
+          <rect x="1488" y="845" width="7" height="20" rx="3" fill="#cffafe"/>
+          <path d="M1476,848 Q1491,826 1506,848 Z" fill="url(#shroomCyan)"/>
+        </g>
       </svg>
     </div>
 
@@ -542,18 +616,20 @@
       return { level: 1, icon: '🌱', name: '萌光小綠芽', cls: 'lv-1', img: STAGE_IMAGES[1] };
     }
 
-    // 生成魔法森林漂浮螢火蟲
+    // 生成多色魔法森林漂浮光點與孢子
     function createFireflies() {
       const container = document.getElementById('fireflies');
-      for (let i = 0; i < 34; i++) {
+      const colors = ['gold', 'gold', 'purple', 'cyan'];
+      for (let i = 0; i < 42; i++) {
         const dot = document.createElement('div');
-        dot.className = 'firefly';
-        const size = 4 + Math.random() * 8;
+        const colorCls = colors[Math.floor(Math.random() * colors.length)];
+        dot.className = `firefly ${colorCls}`;
+        const size = 4 + Math.random() * 9;
         dot.style.width = `${size}px`;
         dot.style.height = `${size}px`;
         dot.style.left = `${Math.random() * 100}%`;
         dot.style.top = `${15 + Math.random() * 85}%`;
-        dot.style.animationDuration = `${6 + Math.random() * 8}s`;
+        dot.style.animationDuration = `${6 + Math.random() * 9}s`;
         dot.style.animationDelay = `${Math.random() * 8}s`;
         container.appendChild(dot);
       }
@@ -657,38 +733,26 @@
       }, 100);
     }
 
+    // 防止螢幕休眠與啟動螢幕保護程式 (Screen Wake Lock API)
+    let wakeLock = null;
+    async function requestWakeLock() {
+      if ('wakeLock' in navigator) {
+        try {
+          wakeLock = await navigator.wakeLock.request('screen');
+        } catch (err) {}
+      }
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') requestWakeLock();
+    });
+    document.addEventListener('click', requestWakeLock, { once: true });
+    requestWakeLock();
+
     // 註冊 PWA Service Worker
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
 
-    // 防止螢幕休眠與啟動螢幕保護程式 (Screen Wake Lock API)
-    let wakeLock = null;
-
-    async function requestWakeLock() {
-      if ('wakeLock' in navigator) {
-        try {
-          wakeLock = await navigator.wakeLock.request('screen');
-          console.log('Wake Lock 已啟用，螢幕將保持常亮');
-        } catch (err) {
-          console.warn('Wake Lock 啟用失敗:', err.message);
-        }
-      }
-    }
-
-    // 頁面重新回到前景時，自動重新鎖定螢幕常亮
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'visible') {
-        requestWakeLock();
-      }
-    });
-
-    // 首次點擊或觸控畫面時也嘗試啟動（提升部分瀏覽器相容性）
-    document.addEventListener('click', requestWakeLock, { once: true });
-
-    // 載入後立即嘗試啟用
-    requestWakeLock();
-    
     init();
   </script>
 </body>
