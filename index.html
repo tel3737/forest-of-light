@@ -662,6 +662,33 @@
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
 
+    // 防止螢幕休眠與啟動螢幕保護程式 (Screen Wake Lock API)
+    let wakeLock = null;
+
+    async function requestWakeLock() {
+      if ('wakeLock' in navigator) {
+        try {
+          wakeLock = await navigator.wakeLock.request('screen');
+          console.log('Wake Lock 已啟用，螢幕將保持常亮');
+        } catch (err) {
+          console.warn('Wake Lock 啟用失敗:', err.message);
+        }
+      }
+    }
+
+    // 頁面重新回到前景時，自動重新鎖定螢幕常亮
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        requestWakeLock();
+      }
+    });
+
+    // 首次點擊或觸控畫面時也嘗試啟動（提升部分瀏覽器相容性）
+    document.addEventListener('click', requestWakeLock, { once: true });
+
+    // 載入後立即嘗試啟用
+    requestWakeLock();
+    
     init();
   </script>
 </body>
